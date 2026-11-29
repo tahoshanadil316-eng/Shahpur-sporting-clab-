@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b2b">
+<title>Shahpur Sporting Club</title>
+<style>
+:root{--bg:#071b2b;--panel:#102b40;--panel2:#16384e;--gold:#f2c14e;--green:#35c98a;--text:#f5f7fa;--muted:#b6c6d2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#061522,#0c2b40 55%,#071b2b);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:35px 18px 25px;text-align:center;background:radial-gradient(ellipse at top,#1d5368 0%,transparent 68%)}
+.logo{width:68px;height:68px;margin:0 auto 12px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:32px;background:#0d2a3d}
+h1{font-size:clamp(24px,6vw,40px);letter-spacing:1.3px;margin:0 0 8px}header p{color:var(--muted);letter-spacing:3px;font-size:11px;margin:0}
+main{max-width:1000px;margin:auto;padding:18px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 26px}
+.tab,.btn{border:1px solid #31536a;background:var(--panel);color:var(--text);padding:14px 12px;border-radius:12px;font-weight:700;cursor:pointer}
+.tab.active{border-color:var(--gold);background:var(--panel2);box-shadow:0 0 0 1px var(--gold) inset}
+.section{display:none}.section.active{display:block}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 18px;flex-wrap:wrap}
+h2{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.gold{background:var(--gold);color:#17202a;border:0}.green{background:#1d775b;color:white;border:0}.red{background:#813b45;color:white;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:17px}
+.card{background:linear-gradient(145deg,#15364d,#0e2639);border:1px solid #29485d;border-radius:18px;overflow:hidden}
+.player-img{width:100%;height:300px;object-fit:cover;object-position:center 24%;display:block;background:#19384b}
+.info{padding:16px}.info h3{font-size:22px;margin:0 0 7px}.role{display:inline-block;background:#194d49;color:#9cf0cb;border:1px solid #27765f;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:bold}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.detail{background:#0b2132;padding:10px;border-radius:9px}.detail small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;margin-bottom:5px}.detail b{font-size:13px}
+a{color:#8bcaff;text-decoration:none}.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.empty{border:1px dashed #456176;border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+.note{color:#ffd98a;background:#382f1c;border:1px solid #80672e;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;margin:18px 0}
+footer{text-align:center;color:#8195a4;font-size:11px;padding:35px 15px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;padding:14px;overflow:auto}.modal.open{display:block}.dialog{max-width:560px;margin:20px auto;background:#102b40;border:1px solid #456176;border-radius:18px;padding:20px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}input,textarea,select{width:100%;padding:11px;border-radius:9px;border:1px solid #456176;background:#071b2b;color:white;font:inherit}textarea{min-height:70px}.actions{display:flex;gap:9px;margin-top:17px;flex-wrap:wrap}.small{font-size:12px;padding:9px 11px}
+.admin-tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:520px){.player-img{height:280px}.tabs{gap:7px}.tab{font-size:13px;padding:13px 6px}}
+</style></head>
+<body>
+<header><div class="logo">⚽</div><h1>SHAHPUR SPORTING CLUB</h1><p>FOOTBALL • PLAYERS • PASSION</p></header>
+<main>
+<div class="tabs"><button class="tab active" data-target="facebook">📘 Facebook Page</button><button class="tab" data-target="players">🏆 Our Players</button></div>
+<section id="facebook" class="section active"><div class="heading"><div><h2>Club Facebook</h2><div class="sub">Follow Shahpur Sporting Club on Facebook.</div></div></div>
+<div class="empty"><div style="font-size:42px">📘</div><b>Visit our Facebook page</b><p class="sub">Open the club's Facebook page.</p><a class="btn gold" style="display:inline-block;margin-top:9px" href="https://www.facebook.com/profile.php?id=100078258922747" target="_blank" rel="noopener">Open Facebook ↗</a></div></section>
+<section id="players" class="section"><div class="heading"><div><h2>Our Players</h2><div class="sub">Meet the players of Shahpur Sporting Club.</div></div><button class="btn gold" id="addBtn">＋ Add New Player</button></div>
+<div id="playerList" class="grid"></div></section>
+<div class="note"><b>Prototype notice:</b> Admin changes and uploaded photos are saved only in this browser/device. This is not yet a secure online admin system. To manage the live site for everyone, it must be connected to a private database and hosting.</div>
+</main><footer>© <span id="year"></span> Shahpur Sporting Club</footer>
+<div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">Add Player</h2><p class="sub">Fill in the player's details. Name is required.</p>
+<label>Player name *</label><input id="name" placeholder="e.g. Jahangir Jr">
+<label>Jersey number</label><input id="number" placeholder="e.g. 11">
+<label>Position</label><input id="position" placeholder="e.g. Attacking Midfielder (CAM)">
+<label>Nationality</label><input id="nationality" placeholder="e.g. Bangladeshi">
+<label>Club / Location</label><input id="club" placeholder="Shahpur Sporting Club, Ghatail">
+<label>Short player bio</label><textarea id="bio" placeholder="A short introduction (optional)"></textarea>
+<label>Facebook profile link</label><input id="facebook" type="url" placeholder="https://facebook.com/...">
+<label>Instagram profile link</label><input id="instagram" type="url" placeholder="https://instagram.com/...">
+<label>Player photo</label><input id="photo" type="file" accept="image/*"><div class="sub">Choose a photo from your phone. Large photos may use more browser storage.</div>
+<div class="actions"><button class="btn gold" id="saveBtn">Save Player</button><button class="btn" id="cancelBtn">Cancel</button></div>
+</div></div>
+<script>
+const initial=[{id:"jahangir-1",name:"Jahangir Jr",number:"11",position:"Attacking Midfielder (CAM)",nationality:"Bangladeshi",club:"Shahpur Sporting Club, Ghatail",bio:"",facebook:"https://www.facebook.com/share/1D6UjG67bn/",instagram:"",image:"assets/jahangir-jr.jpg"}];
+let players=initial;
+try{const s=localStorage.getItem("ssc-players");if(s)players=JSON.parse(s)}catch(e){}
+let editingId=null,photoData="";
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function url(v){try{let u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch(e){return "#"}}
+function render(){
+ const root=$("playerList");
+ if(!players.length){root.innerHTML='<div class="empty">No player profiles yet. Tap “Add New Player” to add the first player.</div>';return}
+ root.innerHTML=players.map(p=>`<article class="card"><img class="player-img" src="${esc(p.image||"")}" alt="${esc(p.name)}"><div class="info"><h3>${esc(p.name)}</h3><span class="role">${esc(p.position||"Football Player")}</span><div class="details"><div class="detail"><small>Jersey number</small><b>#${esc(p.number||"—")}</b></div><div class="detail"><small>Nationality</small><b>${esc(p.nationality||"—")}</b></div><div class="detail" style="grid-column:1/-1"><small>Club / Location</small><b>${esc(p.club||"—")}</b></div></div>${p.bio?`<p class="sub">${esc(p.bio)}</p>`:""}<div class="links">${p.facebook?`<a href="${url(p.facebook)}" target="_blank" rel="noopener">Facebook ↗</a>`:""}${p.instagram?`<a href="${url(p.instagram)}" target="_blank" rel="noopener">Instagram ↗</a>`:""}</div><div class="admin-tools"><button class="btn small" onclick="editPlayer('${esc(p.id)}')">✎ Edit</button><button class="btn small red" onclick="deletePlayer('${esc(p.id)}')">Delete</button></div></div></article>`).join("");
+}
+function openForm(p){editingId=p?.id||null;photoData="";$("modalTitle").textContent=p?"Edit Player":"Add New Player";["name","number","position","nationality","club","bio","facebook","instagram"].forEach(k=>$(k).value=p?.[k]||"");$("photo").value="";$("modal").classList.add("open")}
+function editPlayer(id){const p=players.find(x=>x.id===id);if(p)openForm(p)}
+function deletePlayer(id){const p=players.find(x=>x.id===id);if(p&&confirm("Delete "+p.name+" from this browser's player list?")){players=players.filter(x=>x.id!==id);persist();render()}}
+function persist(){try{localStorage.setItem("ssc-players",JSON.stringify(players));return true}catch(e){alert("Browser storage is full. Try a smaller photo.");return false}}
+$("addBtn").onclick=()=>openForm(null);$("cancelBtn").onclick=()=>$("modal").classList.remove("open");
+$("photo").onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){alert("Please choose an image.");return}if(f.size>2*1024*1024){alert("Please choose a photo smaller than 2 MB.");e.target.value="";return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)};
+$("saveBtn").onclick=()=>{const name=$("name").value.trim();if(!name){alert("Please enter the player's name.");return}
+ const old=players.find(x=>x.id===editingId);const p={id:editingId||("player-"+Date.now()),name,number:$("number").value.trim(),position:$("position").value.trim(),nationality:$("nationality").value.trim(),club:$("club").value.trim(),bio:$("bio").value.trim(),facebook:$("facebook").value.trim(),instagram:$("instagram").value.trim(),image:photoData||old?.image||""};
+ if(old)players=players.map(x=>x.id===editingId?p:x);else players.push(p);
+ if(persist()){render();$("modal").classList.remove("open")}
+};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.target))});
+$("year").textContent=new Date().getFullYear();render();
+</script></body></html>
