@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shahpur Sporting Club</title>
+<meta name="description" content="Official website of Shahpur Sporting Club. Our Club, Our Pride, Our Football Family.">
+<meta name="theme-color" content="#071a2b">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#071a2b;color:#fff;min-height:100vh}
+header{text-align:center;padding:55px 15px 35px;background:linear-gradient(145deg,#102f48,#071a2b)}
+.logo{font-size:65px;margin-bottom:15px}
+h1{font-size:30px;letter-spacing:2px;font-weight:800}
+.tagline{color:#c5d7e5;margin-top:13px;font-size:15px}
+.container{max-width:750px;margin:35px auto;padding:0 18px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.option{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:155px;padding:20px 10px;border-radius:15px;text-decoration:none;color:white;background:#12334c;border:1px solid #28516d;transition:.2s;cursor:pointer}
+.option:hover{background:#1b4965;transform:translateY(-3px)}
+.option .symbol{font-size:38px;margin-bottom:13px}
+.option strong{font-size:17px;letter-spacing:1px}
+.option small{color:#c4d5e1;margin-top:8px;font-size:12px;text-align:center}
+#players{display:none;margin-top:35px}
+.section-title{text-align:center;font-size:24px;margin-bottom:22px;letter-spacing:1px}
+.player-card{background:#12334c;border:1px solid #28516d;border-radius:15px;padding:20px;display:flex;align-items:center;gap:20px}
+.player-photo{width:110px;height:125px;border-radius:12px;background:#25465c;display:flex;align-items:center;justify-content:center;font-size:45px;overflow:hidden;flex-shrink:0}
+.player-photo img{width:100%;height:100%;object-fit:cover}
+.player-info h3{font-size:21px;margin-bottom:12px}
+.player-info p{color:#c5d7e5;font-size:13px;margin:7px 0}
+.back-button{display:block;margin:20px auto;padding:11px 25px;border:none;border-radius:8px;background:#1b6c91;color:white;font-size:14px;cursor:pointer}
+footer{text-align:center;color:#8da6b8;padding:35px 15px;font-size:12px}
+@media(max-width:450px){h1{font-size:24px}.option{min-height:140px}.player-card{gap:12px;padding:13px}.player-photo{width:90px;height:110px}.player-info h3{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">⚽</div>
+  <h1>SHAHPUR SPORTING CLUB</h1>
+  <p class="tagline">Our Club, Our Pride, Our Football Family.</p>
+</header>
+<main class="container">
+  <div class="options" id="home">
+    <a class="option" href="https://www.facebook.com/share/1F6vPeseVe/" target="_blank" rel="noopener noreferrer">
+      <span class="symbol">📘</span>
+      <strong>FOLLOW US</strong>
+      <small>Official Facebook Page</small>
+    </a>
+    <button class="option" onclick="showPlayers()" style="font-family:inherit">
+      <span class="symbol">🏆</span>
+      <strong>PLAYERS</strong>
+    </button>
+  </div>
+  <section id="players">
+    <h2 class="section-title">OUR PLAYERS</h2>
+    <div class="player-card">
+      <div class="player-photo">
+        <img src="assets/jahangir-jr.jpg" alt="Jahangir Jr" onerror="this.style.display='none';this.parentElement.textContent='⚽';">
+      </div>
+      <div class="player-info">
+        <h3>Jahangir Jr</h3>
+        <p>Date of Birth: 8 November 2003</p>
+        <p>Jersey Number: 11</p>
+        <p>Position: Attacking Midfielder</p>
+        <p>Nationality: Bangladeshi</p>
+        <p>Club: Shahpur Sporting Club</p>
+        <p>Location: Ghatail</p>
+      </div>
+    </div>
+    <button class="back-button" onclick="showHome()">← Back to Home</button>
+  </section>
+</main>
+<footer>© 2026 Shahpur Sporting Club. All Rights Reserved.</footer>
+<script>
+function showPlayers(){
+  document.getElementById("home").style.display="none";
+  document.getElementById("players").style.display="block";
+}
+function showHome(){
+  document.getElementById("players").style.display="none";
+  document.getElementById("home").style.display="grid";
+}
+</script>
+</body>
+</html>
